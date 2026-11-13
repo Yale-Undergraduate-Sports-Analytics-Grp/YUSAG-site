@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YUSAG · Yale Undergraduate Sports Analytics Group</title>
+<meta name="description" content="YUSAG is a group of Yale undergraduates who turn game data into clear, usable insight for teams of every sport.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="home">
+<header data-site-header></header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow rise">Yale Undergraduate Sports Analytics Group</div>
+        <span class="wordmark rise" aria-label="YUSAG"><span class="yy" aria-hidden="true"></span><span class="rest">USAG</span></span>
+        <h1 class="rise">Every play is a <em>data point.</em></h1>
+        <p class="lede rise">We're Yale undergraduates who study sport through data. We publish research on the questions coaches and fans argue about, and we work with teams to turn their own stats and film into clear answers.</p>
+        <div class="btns rise">
+          <a class="btn solid" href="research.html">Read our research <span class="arr">→</span></a>
+          <a class="btn ghost" href="consulting.html">Work with us</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span data-mark="draw live"></span>
+        <span class="tag t1">EPA / play <b>+0.21</b></span>
+        <span class="tag t2">xG <b>0.42</b></span>
+        <span class="tag t3">Win prob. <b>71.3%</b></span>
+      </div>
+    </div>
+
+    <!-- Numbers come from assets/js/content.js -->
+    <div class="scoreboard" data-stats role="list"></div>
+  </div>
+
+  <!-- Sports strip. Drop photos into assets/img/sports/ (see README there) and they replace the drawings. -->
+  <div class="sports" aria-label="Sports we work with" style="margin-top:48px"><div class="sports-track" data-sports></div></div>
+
+  <section class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">What we do</div><h2>Three ways we <em>play the numbers.</em></h2></div></div>
+    <div class="grid3">
+      <a class="card" href="research.html" style="text-decoration:none;color:inherit">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Research</h3><p>Members take on their own questions about strategy, player value and forecasting, alone or in small groups, and publish what they find here.</p>
+        <span class="link">Read our research <span class="arr">→</span></span></a>
+      <a class="card" href="consulting.html" style="text-decoration:none;color:inherit">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+        <h3>Consulting</h3><p>Scouting reports, lineup analysis and custom models for Yale teams and local programs, at no cost to the team.</p>
+        <span class="link">How we help teams <span class="arr">→</span></span></a>
+      <a class="card" href="#" data-signin style="text-decoration:none;color:inherit">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Team portal</h3><p>Partner teams sign in to a private portal with their game-by-game stats and the analyses we're building for them.</p>
+        <span class="link">Team sign in <span class="arr">→</span></span></a>
+    </div>
+  </section>
+
+  <section class="wrap" id="how" style="padding-top:0">
+    <div class="sec-head"><div><div class="eyebrow">How it works</div><h2>From one moment in a game <em>to a decision.</em></h2></div>
+      <p class="lede" style="max-width:44ch">No math background needed. Here's the idea in three pictures.</p></div>
+
+    <div class="story">
+      <!-- Scene 1 -->
+      <div class="scene">
+        <div class="scene-copy"><span class="step-n">01 · WE WATCH THE SHOT</span><h3>A still frame becomes a <em>probability.</em></h3>
+          <p class="muted">We log where each shot comes from and who is guarding it. Across a season, that tells you how often a shot like this one actually goes in.</p></div>
+        <div class="panel a">
+          <div class="ph"><span class="label">Game film · still</span><span class="chip">Basketball</span></div>
+          <svg class="viz" viewBox="0 0 300 230" role="img" aria-label="Half court with a shooter on the right wing">
+            <rect class="floor" x="0" y="0" width="300" height="230" rx="10"/>
+            <path class="court" d="M10 12 H290 M110 12 V100 H190 V12 M150 100 m-30 0 a30 30 0 0 0 60 0 M30 12 V58 M270 12 V58 M30 58 A125 125 0 0 0 270 58"/>
+            <circle class="court" cx="150" cy="30" r="7"/><path class="court" d="M135 20 H165"/>
+            <path class="ballpath" d="M228 128 Q200 40 152 32"/>
+            <circle class="off" cx="70" cy="150" r="8"/><circle class="off" cx="130" cy="190" r="8"/><circle class="off" cx="96" cy="70" r="8"/><circle class="off" cx="185" cy="85" r="8"/>
+            <circle class="def" cx="82" cy="138" r="8"/><circle class="def" cx="136" cy="172" r="8"/><circle class="def" cx="108" cy="80" r="8"/><circle class="def" cx="176" cy="96" r="8"/><circle class="def" cx="214" cy="120" r="8"/>
+            <circle class="hot" cx="228" cy="128" r="10"/>
+            <text x="200" y="158">SHOOTER · 19 FT</text><text x="200" y="172">CONTESTED</text>
+          </svg>
+        </div>
+        <svg class="arrow" viewBox="0 0 90 60" aria-hidden="true"><path class="shaft" pathLength="1" d="M6 30 C30 6 56 54 80 30"/><path class="head" d="M70 22 L81 30 L70 38"/></svg>
+        <div class="panel b">
+          <div class="ph"><span class="label">Make probability by distance</span><span class="chip">Season data</span></div>
+          <svg class="viz" viewBox="0 0 300 230" role="img" aria-label="Chart: make probability falls with distance; the highlighted 19-foot shot is marked">
+            <g data-prob-chart></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Scene 2 -->
+      <div class="scene">
+        <div class="scene-copy"><span class="step-n">02 · WE KNOW YOUR ROSTER</span><h3>Pick five players, <em>see how they'll play.</em></h3>
+          <p class="muted">Every lineup leaves a trail in the box score. We use it to estimate what a group is likely to produce together before you send them on the floor.</p></div>
+        <div class="panel a">
+          <div class="ph"><span class="label">Lineup on the floor</span><span class="chip">Sample roster</span></div>
+          <div class="roster">
+            <div class="p"><span class="pos">1</span><span>Point guard</span><small>#3</small></div>
+            <div class="p"><span class="pos">2</span><span>Shooting guard</span><small>#11</small></div>
+            <div class="p"><span class="pos">3</span><span>Wing</span><small>#24</small></div>
+            <div class="p"><span class="pos">4</span><span>Forward</span><small>#32</small></div>
+            <div class="p"><span class="pos">5</span><span>Center</span><small>#50</small></div>
+          </div>
+        </div>
+        <svg class="arrow" viewBox="0 0 90 60" aria-hidden="true"><path class="shaft" pathLength="1" d="M6 30 C30 6 56 54 80 30"/><path class="head" d="M70 22 L81 30 L70 38"/></svg>
+        <div class="panel b">
+          <div class="ph"><span class="label">Projected per 32 minutes</span><span class="chip">Model</span></div>
+          <div class="big-out"><div><span class="label">Points</span><b data-count="64">64</b></div><div><span class="label">Reb %</span><b data-count="53" data-suffix="%">53%</b></div><div><span class="label">Steals</span><b data-count="7">7</b></div></div>
+          <div class="proj">
+            <div class="row"><span>3PT %</span><span class="track"><span class="fill" style="--w:36%"></span></span><b>36%</b></div>
+            <div class="row"><span>Paint pts</span><span class="track"><span class="fill" style="--w:58%"></span></span><b>28</b></div>
+            <div class="row"><span>Turnovers</span><span class="track"><span class="fill" style="--w:30%"></span></span><b>10</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3 -->
+      <div class="scene">
+        <div class="scene-copy"><span class="step-n">03 · WE FIND THE EDGE</span><h3>Patterns your eyes miss, <em>in any sport.</em></h3>
+          <p class="muted">Where do your chances really come from? Map every attempt, and the best and worst areas stand out right away. It works the same for a soccer box, a volleyball rotation or a pitch count.</p></div>
+        <div class="panel a">
+          <div class="ph"><span class="label">Every shot this season</span><span class="chip">Soccer</span></div>
+          <svg class="viz" viewBox="0 0 300 230" role="img" aria-label="Soccer penalty area with shot locations">
+            <rect class="floor" x="0" y="0" width="300" height="230" rx="10"/>
+            <path class="court" d="M10 14 H290 M70 14 V110 H230 V14 M112 14 V48 H188 V14 M120 110 A40 40 0 0 0 180 110"/>
+            <circle class="court" cx="150" cy="80" r="2.5"/><path class="court" d="M132 14 V6 H168 V14"/>
+            <g data-shots></g>
+          </svg>
+        </div>
+        <svg class="arrow" viewBox="0 0 90 60" aria-hidden="true"><path class="shaft" pathLength="1" d="M6 30 C30 6 56 54 80 30"/><path class="head" d="M70 22 L81 30 L70 38"/></svg>
+        <div class="panel b">
+          <div class="ph"><span class="label">Chance quality by zone</span><span class="chip">Expected goals</span></div>
+          <div class="proj">
+            <div class="row"><span>Six-yard box</span><span class="track"><span class="fill" style="--w:84%"></span></span><b>0.42</b></div>
+            <div class="row"><span>Central box</span><span class="track"><span class="fill" style="--w:44%"></span></span><b>0.22</b></div>
+            <div class="row"><span>Wide box</span><span class="track"><span class="fill" style="--w:18%"></span></span><b>0.09</b></div>
+            <div class="row"><span>Outside box</span><span class="track"><span class="fill" style="--w:8%"></span></span><b>0.04</b></div>
+          </div>
+          <p class="muted" style="font-size:.92rem">Takeaway: one extra pass into the central box roughly doubles the value of the shot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest research: filled in automatically from published posts (hidden until there are some) -->
+  <section class="wrap" style="padding-top:0" data-latest-wrap hidden>
+    <div class="sec-head"><div><div class="eyebrow">Latest research</div><h2>From the <em>notebook</em></h2></div>
+      <a class="link" href="research.html">All research <span class="arr">→</span></a></div>
+    <div class="posts" data-latest></div>
+  </section>
+
+  <!-- The team: edit names and roles in assets/js/content.js -->
+  <section class="wrap" style="padding-top:0">
+    <div class="sec-head"><div><div class="eyebrow">The team</div><h2>The people behind <em>the numbers.</em></h2></div>
+      <p class="lede" style="max-width:40ch">Yale undergraduates in statistics, data science and economics.</p></div>
+    <div class="people" data-team></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="board">
+      <span data-mark="bg-mark"></span>
+      <div class="cta-grid">
+        <div><div class="eyebrow">For coaches and programs</div><h2>Have film and box scores? <em>That's enough to start.</em></h2>
+          <p>Coaches: tell us about your team and we'll set up a free consultation. Yale students: no stats background needed. We'll teach you the tools.</p></div>
+        <div class="btns" style="justify-content:flex-end"><a class="btn solid" href="contact.html">Get in touch <span class="arr">→</span></a><a class="btn ghost" href="consulting.html">How we help</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/posts.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

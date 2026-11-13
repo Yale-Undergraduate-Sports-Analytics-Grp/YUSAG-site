@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research · YUSAG</title>
+<meta name="description" content="Research from the Yale Undergraduate Sports Analytics Group, plus open questions members can take on.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="research">
+<header data-site-header></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow rise">Research</div>
+      <h1 class="rise">Questions worth <em>modeling.</em></h1>
+      <p class="lede rise">YUSAG members research the questions they care about, on their own or as part of a team. Read what we've published, or pick an open question and start your own.</p>
+    </div>
+    <span data-mark=""></span>
+  </div>
+
+  <!-- Published research: built automatically from the Markdown files in _posts/ -->
+  <section style="padding-top:48px" id="published">
+    <div class="sec-head"><div><div class="eyebrow">Published</div><h2>Our <em>research</em></h2></div></div>
+    <div class="filters" data-post-filters hidden>
+      <div class="chips" data-post-chips aria-label="Filter research by sport"></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="post-search" type="search" placeholder="Search research" aria-label="Search research"></label>
+    </div>
+    <div class="posts" data-posts></div>
+    <div class="note-box" data-posts-empty hidden>
+      <p><strong>Our first projects are underway.</strong> Published research will appear here as members finish their work. Want to be one of the first? Pick an open question below.</p>
+      <a class="btn ghost" href="#questions">See open questions <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="sec-head"><div><div class="eyebrow">How research works</div><h2>Go solo or <em>join a group</em></h2></div></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></div>
+        <span class="label">Independent</span><h3>Go solo</h3>
+        <p>Own a question from start to finish. You set the pace, and a board member checks in every few weeks to help with data sources, methods and the write-up.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5 1.5 0 2.9.4 4 1.2 1.1-.8 2.5-1.2 4-1.2 3.3 0 6 2.2 6 5.5"/></svg></div>
+        <span class="label">Team</span><h3>Join a group</h3>
+        <p>Work with 3 to 5 members on a bigger question. Groups split up data collection, modeling and writing, so it's the fastest way to learn if you're new to analytics.</p>
+      </div>
+    </div>
+    <div style="height:40px"></div>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><h3>Pick a question</h3><p>Choose one from the list below or pitch your own at a meeting.</p></div>
+      <div class="step"><span class="n">STEP 2</span><h3>Find the data</h3><p>Box scores, play-by-play, or data we collect ourselves at games.</p></div>
+      <div class="step"><span class="n">STEP 3</span><h3>Build &amp; test</h3><p>Analyze it in R or Python, with feedback from other members.</p></div>
+      <div class="step"><span class="n">STEP 4</span><h3>Publish it here</h3><p>Present to the club, then post your write-up on this page.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="split" style="align-items:center">
+      <div class="wp-card" data-wp></div>
+      <div class="stack">
+        <span class="chip">Spotlight idea · Football</span>
+        <h2>Which plays decide <em>The Game?</em></h2>
+        <p class="lede">Build a win-probability model for Yale–Harvard and find the snaps that swung each matchup. A good group project: one person on data, one on the model, one on the story.</p>
+        <a class="btn solid" href="contact.html" style="width:max-content">Claim this idea <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="questions">
+    <div class="sec-head"><div><div class="eyebrow">Open questions</div><h2>Ideas <em>up for grabs</em></h2></div></div>
+    <div class="filters">
+      <div class="chips" data-idea-chips aria-label="Filter questions by sport"></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="idea-search" type="search" placeholder="Search questions" aria-label="Search open questions"></label>
+    </div>
+    <div class="ideas" data-ideas></div>
+    <div class="note-box">
+      <p><strong>Have your own question?</strong> Any sport, any league. Send us a few sentences on what you want to find out and we'll help you scope it.</p>
+      <a class="btn ghost" href="contact.html">Pitch an idea <span class="arr">→</span></a>
+    </div>
+    <div class="note-box" data-members hidden>
+      <p><strong>YUSAG members:</strong> finished a project? Write it up as a post. It appears on this page once a second member approves it.</p>
+      <a class="btn solid" data-new-post target="_blank" rel="noopener">Write a new post <span class="arr">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/posts.js"></script>
+<script src="assets/js/research.js"></script>
+</body>
+</html>

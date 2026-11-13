@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analysis · YUSAG</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="analysis">
+<header data-site-header></header>
+
+<main class="wrap">
+  <div class="locked" data-locked hidden>
+    <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2 data-locked-title>Analysis</h2>
+    <p class="lede" data-locked-text>This page is for coaching staff. Sign in with your coach login to continue.</p>
+    <button class="btn solid" data-signin>Sign in <span class="arr">→</span></button>
+  </div>
+  <div class="locked" data-loading hidden><p class="muted">Loading analysis…</p></div>
+
+  <div data-app hidden>
+    <div class="portal-head">
+      <div>
+        <div class="crumbs"><a href="projects.html">Analytics projects</a><span>/</span><span data-crumb></span></div>
+        <h1 style="font-size:clamp(2rem,4.2vw,3.2rem)" data-title></h1>
+        <p class="lede" data-summary></p>
+        <div class="record" data-meta></div>
+      </div>
+      <a class="btn ghost sm" href="projects.html#comments" data-ask>Ask a question</a>
+    </div>
+    <iframe class="analysis-frame" data-frame title="Analysis" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · YUSAG</title>
+<meta name="description" content="Get in touch with the Yale Undergraduate Sports Analytics Group.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="contact">
+<header data-site-header></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h1>Let's talk <em>shop.</em></h1>
+      <p class="lede">Coaches, athletic departments, students who want to join, and anyone with a question are welcome. Send a note and a YUSAG board member will get back to you.</p>
+    </div>
+    <span data-mark=""></span>
+  </div>
+
+  <section style="padding-top:48px">
+    <div class="contact">
+      <form class="card" data-send data-subject="YUSAG inquiry: {topic} from {name}" novalidate>
+        <div class="field"><span class="label">I'm reaching out about</span>
+          <div class="seg">
+            <input type="radio" name="topic" id="t-team" value="Team partnership" checked><label for="t-team">Team partnership</label>
+            <input type="radio" name="topic" id="t-join" value="Joining YUSAG"><label for="t-join">Joining YUSAG</label>
+            <input type="radio" name="topic" id="t-research" value="Research collaboration"><label for="t-research">Research</label>
+            <input type="radio" name="topic" id="t-other" value="Something else"><label for="t-other">Other</label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-org">Team or organization</label><input id="c-org" name="organization" placeholder="e.g. Varsity boys basketball"></div>
+          <div class="field"><label for="c-sport">Sport</label>
+            <select id="c-sport" name="sport"><option value="">Choose one</option><option>Basketball</option><option>Soccer</option><option>Football</option><option>Volleyball</option><option>Baseball / Softball</option><option>Hockey</option><option>Lacrosse</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="Tell us about your team and what you'd like to know."></textarea></div>
+        <div class="hp" aria-hidden="true"><input name="_hp" tabindex="-1" autocomplete="off"></div>
+        <div data-status role="status" hidden></div>
+        <button class="btn solid" type="submit" style="width:max-content">Send message <span class="arr">→</span></button>
+      </form>
+
+      <div class="stack">
+        <div class="card"><span class="label">Email</span>
+          <div class="copyrow"><code id="club-email" data-email></code><button class="small-btn" data-copy="#club-email">Copy</button></div>
+          <p style="font-size:.95rem">Messages from this form go to the same address.</p></div>
+        <div class="card"><span class="label">Teams we work with</span><p>Already a partner? Use <a href="#" data-signin style="color:var(--blue)">Team sign in</a> at the top right to open your portal.</p></div>
+        <div class="logo-plate" style="box-shadow:none"><img src="assets/img/yusag-logo.png" alt="Yale Undergraduate Sports Analytics Group logo"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

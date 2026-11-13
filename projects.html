@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analytics Projects · YUSAG</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="projects">
+<header data-site-header></header>
+
+<main class="wrap">
+  <div class="locked" data-locked hidden>
+    <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2 data-locked-title>Analytics projects</h2>
+    <p class="lede" data-locked-text>This page is for coaching staff. Sign in with your coach login to continue.</p>
+    <button class="btn solid" data-signin>Sign in <span class="arr">→</span></button>
+  </div>
+  <div class="locked" data-loading hidden><p class="muted">Loading projects…</p></div>
+
+  <div data-app hidden>
+    <div class="portal-head">
+      <div>
+        <div class="eyebrow">Analytics projects · coaches only</div>
+        <h1 style="font-size:clamp(2.2rem,4.6vw,3.6rem)">What we're <em>working on</em></h1>
+        <p class="lede" data-team-line></p>
+      </div>
+    </div>
+
+    <div class="toolbar" style="margin-bottom:18px">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="project-search" type="search" placeholder="Search analyses by title" aria-label="Search analyses by title"></label>
+      <span class="label" data-count></span>
+    </div>
+    <div class="projects" data-projects></div>
+
+    <section id="comments" style="padding-bottom:0">
+      <div class="split">
+        <div class="prose">
+          <div class="eyebrow">Questions &amp; comments</div>
+          <h2>Ask your analysts <em>anything.</em></h2>
+          <p>Questions about a result, ideas for a new project, or something that doesn't look right: send it here and it goes straight to the YUSAG team. You can also ask the analyst named on each project directly.</p>
+        </div>
+        <form class="card" data-send data-subject="Coach comment ({team}): {analysis}" novalidate>
+          <input type="hidden" name="team" data-team-field>
+          <div class="row2">
+            <div class="field"><label for="cm-name">Your name</label><input id="cm-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="cm-email">Email</label><input id="cm-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="cm-analysis">About</label><select id="cm-analysis" name="analysis" data-analysis-select><option>General question</option></select></div>
+          <div class="field"><label for="cm-msg">Comment</label><textarea id="cm-msg" name="message" required placeholder="What would you like to know?"></textarea></div>
+          <div class="hp" aria-hidden="true"><input name="_hp" tabindex="-1" autocomplete="off"></div>
+          <div data-status role="status" hidden></div>
+          <button class="btn solid" type="submit" style="width:max-content">Send comment <span class="arr">→</span></button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/projects.js"></script>
+</body>
+</html>
