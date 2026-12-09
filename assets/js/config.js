@@ -18,14 +18,14 @@ window.YUSAG_CONFIG = {
   //   WebsiteRegion -> region,  WebsiteClientId -> clientId,  WebsiteApiUrl -> apiUrl
   // These aren't secrets; they only tell the site where to sign in.
   aws: {
-    region: "PASTE_WebsiteRegion",
-    clientId: "PASTE_WebsiteClientId",
-    apiUrl: "PASTE_WebsiteApiUrl"
+    region: "us-east-2",
+    clientId: "1bi814raqidrb45c8mn4ensv5",
+    apiUrl: "https://z8ins2743d.execute-api.us-east-2.amazonaws.com"
   },
 
   // The GitHub repo for this site, as "organization/repo" (e.g. "yusag-yale/yusag-site").
   // Turns on the "Write a new post" button for members on the Research page.
-  githubRepo: "",
+  githubRepo: "yale-undergraduate-sports-analytics-grp/YUSAG-site",
 
   // Shown in the footer.
   orgLine: "Yale Undergraduate Sports Analytics Group",
