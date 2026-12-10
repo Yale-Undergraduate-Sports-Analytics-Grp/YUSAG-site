@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../">
+<title>{{ page.title }} · YUSAG</title>
+<meta name="description" content="{{ page.summary | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="research">
+<header data-site-header></header>
+
+<main class="wrap">
+  <div class="post-head">
+    <div class="crumbs"><a href="research.html">Research</a><span>/</span><span>{{ page.sport | default: "Article" | escape }}</span></div>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
+    <div class="byline">
+      <span class="av">{{ page.author | default: "Y" | slice: 0 }}</span>
+      <div><b>{{ page.author | default: "YUSAG" | escape }}</b><span class="muted">{{ page.date | date: "%B %-d, %Y" }}</span></div>
+    </div>
+    <div class="meta">{% if page.sport %}<span class="chip">{{ page.sport | escape }}</span>{% endif %}{% if page.kind %}<span class="chip">{{ page.kind | escape }}</span>{% endif %}{% for t in page.tags %}<span class="chip">{{ t | escape }}</span>{% endfor %}</div>
+  </div>
+  {% if page.image %}<img src="{{ page.image }}" alt="" style="display:block;width:100%;max-width:960px;border-radius:20px;border:1px solid var(--rule);margin-bottom:36px">{% endif %}
+  <article class="post-body">
+{{ content }}
+  </article>
+  <a class="link" href="research.html">← All research</a>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

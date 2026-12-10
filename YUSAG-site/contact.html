@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · YUSAG</title>
+<meta name="claude:search" content="Contact page for a university sports analytics group: a message form with a choice of topic (team partnership, joining, research, other), name, email, team and sport, plus the group's email address and a link to partner sign-in. Similar to an organization's contact page.">
+<meta name="description" content="Get in touch with the Yale Undergraduate Sports Analytics Group.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="contact">
+<header data-site-header></header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h1>Get in touch.</h1>
+      <p class="lede">Coaches, athletic departments, Yale students who want to join, and anyone with a research idea are welcome. A YUSAG board member will reply by email.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap contact">
+      <form class="card" data-send data-subject="YUSAG inquiry: {topic} from {name}" novalidate>
+        <div class="field"><span class="label" style="color:var(--ink);font-size:.92rem">I'm reaching out about</span>
+          <div class="seg">
+            <input type="radio" name="topic" id="t-team" value="Team partnership" checked><label for="t-team">Team partnership</label>
+            <input type="radio" name="topic" id="t-join" value="Joining YUSAG"><label for="t-join">Joining YUSAG</label>
+            <input type="radio" name="topic" id="t-research" value="Research"><label for="t-research">Research</label>
+            <input type="radio" name="topic" id="t-other" value="Something else"><label for="t-other">Something else</label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-org">Team or organization</label><input id="c-org" name="organization" placeholder="e.g. Varsity boys basketball"></div>
+          <div class="field"><label for="c-sport">Sport</label>
+            <select id="c-sport" name="sport"><option value="">Choose one</option><option>Basketball</option><option>Football</option><option>Baseball / Softball</option><option>Soccer</option><option>Volleyball</option><option>Hockey</option><option>Lacrosse</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="Tell us about your team, or what you'd like to work on."></textarea></div>
+        <div class="hp" aria-hidden="true"><input name="_hp" tabindex="-1" autocomplete="off"></div>
+        <div data-status role="status" hidden></div>
+        <button class="btn solid" type="submit" style="width:max-content">Send message <span class="arr">→</span></button>
+      </form>
+
+      <aside class="contact-side rows">
+        <div><p class="label">Email</p><div class="copyrow"><code id="club-email" data-email></code><button class="small-btn" type="button" data-copy="#club-email">Copy</button></div><p class="muted" style="font-size:.95rem">Messages from the form go to the same address.</p></div>
+        <div><p class="label">Partner teams</p><p class="muted">Already working with us? Use <a href="#" data-signin style="color:var(--blue)">Partner sign in</a> to open your team's portal.</p></div>
+        <div><p class="label">Based at</p><p class="muted">Yale University, New Haven, Connecticut</p></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer data-site-footer></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
