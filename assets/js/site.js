@@ -9,9 +9,9 @@
   const page = document.body.dataset.page || "";
 
   const NAV = [
-    { href: "index.html", label: "Home", id: "home" },
     { href: "research.html", label: "Research", id: "research" },
     { href: "consulting.html", label: "Consulting", id: "consulting" },
+    { href: "about.html", label: "About", id: "about" },
     { href: "contact.html", label: "Contact", id: "contact" }
   ];
   const ICON = {
@@ -44,10 +44,10 @@
     const s = V && V.getSession();
     header.className = "top";
     header.innerHTML = `<div class="wrap">
-      <a class="brand" href="index.html" aria-label="YUSAG home">${markSVG("")}<span class="brand-text"><b>YUSAG</b><span>Sports Analytics · Yale</span></span></a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <a class="brand" href="index.html" aria-label="YUSAG home">${markSVG("")}<span class="brand-text"><b>YUSAG</b><span>Yale Undergraduate Sports Analytics Group</span></span></a>
       <nav class="main" aria-label="Main">${NAV.map((n) => `<a href="${n.href}"${n.id === page ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}</nav>
-      <div class="account">${s ? userButton(s) : `<button class="btn solid sm" data-signin>Sign in</button>`}</div>
+      <div class="account">${s ? userButton(s) : `<button class="btn ghost sm" data-signin><span class="full">Partner sign in</span><span class="short">Sign in</span></button>`}</div>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>`;
     const mb = header.querySelector(".menu-btn"), nav = header.querySelector("nav.main");
     mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
@@ -157,10 +157,11 @@
     footer.className = "site";
     footer.innerHTML = `<div class="wrap">
       <div><a class="brand" href="index.html" aria-label="YUSAG home">${markSVG("")}<span class="brand-text"><b>YUSAG</b><span>${esc(CFG.orgLine || "")}</span></span></a>
-        <p>Undergraduate analysts helping teams make better decisions with their own data.</p></div>
-      <div><span class="label">Explore</span><ul>${NAV.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}</ul></div>
-      <div><span class="label">Teams</span><ul><li><a href="#" data-signin>Team sign in</a></li><li><a href="contact.html">Start a partnership</a></li><li><span class="muted" data-email></span></li></ul></div>
-      <div class="fine"><span>© ${new Date().getFullYear()} YUSAG</span><span>${esc(CFG.location || "")}</span></div>
+        <p>Original sports analytics research from Yale undergraduates, and analysis support for the teams we partner with.</p></div>
+      <div><h4>Research</h4><ul><li><a href="research.html">Published work</a></li><li><a href="research.html#contribute">For members</a></li></ul></div>
+      <div><h4>Consulting</h4><ul><li><a href="consulting.html">Services</a></li><li><a href="consulting.html#portal">Team portal</a></li><li><a href="#" data-signin>Partner sign in</a></li></ul></div>
+      <div><h4>YUSAG</h4><ul><li><a href="about.html">About the group</a></li><li><a href="contact.html">Contact</a></li><li><span style="color:var(--on-deep-muted)" data-email></span></li></ul></div>
+      <div class="fine"><span>© ${new Date().getFullYear()} Yale Undergraduate Sports Analytics Group</span><span>${esc(CFG.location || "")}</span></div>
     </div>`;
   }
 

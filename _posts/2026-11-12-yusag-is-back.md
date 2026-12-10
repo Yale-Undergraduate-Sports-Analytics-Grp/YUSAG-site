@@ -11,7 +11,7 @@ The Yale Undergraduate Sports Analytics Group went quiet in 2020. This fall we'r
 
 ## What we're doing
 
-**Research.** Members take on questions they care about, on their own or in small groups, and publish the results here. The [Research page](research.html#questions) has a list of open questions to start from, and members can pitch their own at any time.
+**Research.** Members take on questions they care about, on their own or in small groups, and publish the results here. Every piece follows the same path from question to publication, laid out on the [Research page](research.html#contribute).
 
 **Consulting.** We're working with partner teams this season, starting with basketball, to track their games and answer the questions their coaching staffs bring us. See [Consulting](consulting.html) for how that works.
 

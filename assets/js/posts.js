@@ -23,11 +23,10 @@
     const pts = [0, 1, 2, 3, 4, 5].map((i) => [20 + i * 64, 150 - i * 18 - ((h >> (i * 3)) & 15) * 2]);
     const d = pts.map((q, i) => (i ? "L" : "M") + q[0] + " " + q[1]).join(" ");
     return `<svg viewBox="0 0 360 202" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="360" height="202" fill="#00356B"/>
-      <g stroke="rgba(255,255,255,.08)">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<path d="M${i * 40} 0V202M0 ${i * 24}H360"/>`).join("")}</g>
+      <rect width="360" height="202" fill="#00284F"/>
       <path d="${d}" fill="none" stroke="#89AFDC" stroke-width="3" stroke-linecap="round"/>
       ${pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="${i === 5 ? 7 : 4}" fill="${i === 5 ? "#FFFFFF" : "#5B9BEA"}"/>`).join("")}
-      <text x="20" y="36" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" letter-spacing="3">${esc((p.sport || "Research").toUpperCase())}</text></svg>`;
+      <text x="20" y="36" fill="#FFFFFF" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="16" fill-opacity=".9">${esc(p.sport || "Research")}</text></svg>`;
   }
 
   function card(p) {
@@ -42,5 +41,5 @@
       </div></a>`;
   }
 
-  window.YUSAGPosts = { loadPosts, card, fmtDate };
+  window.YUSAGPosts = { loadPosts, card, cover, fmtDate, esc };
 })();

@@ -5,15 +5,14 @@ The public website for the Yale Undergraduate Sports Analytics Group, plus the s
 
 | Page | File | Who sees it |
 |---|---|---|
-| Home | `index.html` | Everyone |
+| Home (with the scroll animation) | `index.html` | Everyone |
 | Research | `research.html` (+ posts in `_posts/`) | Everyone |
 | Consulting | `consulting.html` | Everyone |
+| About | `about.html` | Everyone |
 | Contact | `contact.html` | Everyone |
 | Team analytics | `team.html` | Coach and player logins |
 | Analytics projects | `projects.html` | Coach logins only |
 | One analysis | `analysis.html?id=…` | Coach logins only |
-
-`about.html` just redirects old links to Consulting.
 
 ## Editing the site
 
@@ -23,12 +22,13 @@ For bigger changes, use GitHub Desktop: clone, edit on your computer, preview (b
 | To change… | Edit |
 |---|---|
 | **Post research** | Add a file to `_posts/`. See **POSTING-RESEARCH.md** |
-| Team members, home-page stats, open research questions | `assets/js/content.js` |
+| Team members and home-page stats | `assets/js/content.js` |
 | Contact email, AWS settings, footer text | `assets/js/config.js` |
 | Colors, fonts, spacing | `:root` block at the top of `assets/css/site.css` |
 | Menu links | `NAV` list at the top of `assets/js/site.js` |
-| Home page text and scenes | `index.html` |
-| Sports cards and photos | `SPORTS` in `assets/js/home.js`; photos go in `assets/img/sports/` |
+| Home page text and animation captions | `index.html` |
+| Home scroll animation (court, data, model, report) | `assets/js/story.js` |
+| Research page figure and index | `research.html`, `assets/js/research.js` |
 | Services, partners, FAQ | `consulting.html` |
 | Stats shown in Team analytics | `BASE_ROWS` in `assets/js/team.js`; extra stats per team in `yusag-private/teams/<team>/team.json` |
 

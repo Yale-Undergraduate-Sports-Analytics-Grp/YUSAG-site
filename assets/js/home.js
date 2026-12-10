@@ -1,115 +1,80 @@
-/* Home page: sports strip, scroll scenes, small charts. */
-(function () {
-  /* ---------- sports strip ----------
-     Each card shows assets/img/sports/<file> if that photo exists,
-     otherwise a drawn illustration. Add or reorder sports here. */
-  const SPORTS = [
-    { name: "Basketball", note: "Lineups · shot quality", file: "basketball.jpg", art: "court" },
-    { name: "Soccer", note: "Chance quality · set pieces", file: "soccer.jpg", art: "pitch" },
-    { name: "Football", note: "Down & distance · tendencies", file: "football.jpg", art: "field" },
-    { name: "Baseball", note: "Spray charts · pitch mix", file: "baseball.jpg", art: "diamond" },
-    { name: "Volleyball", note: "Side-out % by rotation", file: "volleyball.jpg", art: "net" },
-    { name: "Hockey", note: "Shot maps · zone entries", file: "hockey.jpg", art: "rink" }
-  ];
-  const L = 'stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"';
-  const ART = {
-    court: `<rect width="260" height="325" fill="#0B3D73"/><g ${L}><rect x="30" y="20" width="200" height="285"/><rect x="95" y="20" width="70" height="95"/><circle cx="130" cy="115" r="35"/><path d="M45 20 V70 A85 85 0 0 0 215 70 V20"/><circle cx="130" cy="44" r="7"/></g>
-      <path d="M190 190 Q170 70 130 46" stroke="#F5C04A" stroke-width="3" fill="none" stroke-dasharray="6 7"/><circle cx="190" cy="190" r="9" fill="#F07167"/>
-      ${[[70,150],[100,230],[150,250],[80,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#7FB0EC"/>`).join("")}`,
-    pitch: `<rect width="260" height="325" fill="#0E4A3A"/>${[0,1,2,3,4].map(i=>`<rect y="${i*65}" width="260" height="32" fill="rgba(255,255,255,.04)"/>`).join("")}<g ${L}><rect x="20" y="20" width="220" height="285"/><path d="M20 162 H240"/><circle cx="130" cy="162" r="34"/><rect x="70" y="20" width="120" height="55"/><rect x="100" y="20" width="60" height="22"/><rect x="70" y="250" width="120" height="55"/></g>
-      ${[[120,52,.9],[146,60,.7],[98,70,.4],[160,90,.3],[130,100,.25],[84,110,.12],[180,112,.1]].map(([x,y,o])=>`<circle cx="${x}" cy="${y}" r="${6+o*8}" fill="#F07167" opacity="${.35+o*.6}"/>`).join("")}`,
-    field: `<rect width="260" height="325" fill="#14532D"/><g ${L}><rect x="25" y="15" width="210" height="295"/>${[1,2,3,4,5,6,7,8,9].map(i=>`<path d="M25 ${15+i*29.5} H235"/>`).join("")}</g>
-      <path d="M130 250 L130 200 M130 250 L80 170 M130 250 L190 150" stroke="#F5C04A" stroke-width="3" fill="none" stroke-linecap="round"/>
-      ${[[96,262],[118,262],[130,262],[142,262],[164,262],[130,282]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#7FB0EC"/>`).join("")}${[[80,170],[190,150],[130,200]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#fff" stroke-width="2"/>`).join("")}`,
-    diamond: `<rect width="260" height="325" fill="#3C2A1E"/><path d="M130 290 L20 180 A160 160 0 0 1 240 180 Z" fill="#1F5A2E"/><path d="M130 290 L75 235 L130 180 L185 235 Z" fill="#8B5E3C"/><g ${L}><path d="M130 290 L20 180 M130 290 L240 180"/></g>
-      ${[[90,120,14],[150,100,18],[190,140,10],[120,150,8],[60,170,9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F5C04A" opacity=".75"/>`).join("")}`,
-    net: `<rect width="260" height="325" fill="#5B2A86"/><g ${L}><rect x="30" y="20" width="200" height="285"/><path d="M30 162 H230" stroke-width="4"/><path d="M30 115 H230 M30 210 H230"/></g>
-      ${[[70,240],[130,240],[190,240],[70,190],[130,180],[190,190]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="13" fill="#7FB0EC"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0B1E3A" font-family="Barlow Condensed,sans-serif">${i+1}</text>`).join("")}
-      <path d="M130 180 Q160 110 190 70" stroke="#F5C04A" stroke-width="3" fill="none" stroke-dasharray="6 7"/>`,
-    rink: `<rect width="260" height="325" fill="#D9E7F5"/><g stroke="#C2413A" stroke-width="2" fill="none"><rect x="25" y="15" width="210" height="295" rx="60" stroke="#7FA1C7"/><path d="M25 162 H235" stroke-width="3"/><circle cx="130" cy="162" r="28" stroke="#286DC0"/></g><path d="M25 95 H235 M25 230 H235" stroke="#286DC0" stroke-width="4"/>
-      ${[[90,60,.8],[130,45,1],[170,70,.6],[110,85,.5],[150,100,.4]].map(([x,y,o])=>`<circle cx="${x}" cy="${y}" r="${5+o*8}" fill="#00356B" opacity="${.3+o*.6}"/>`).join("")}`
-  };
-  const track = document.querySelector("[data-sports]");
-  if (track) {
-    const card = (s) => `<figure class="sport"><svg viewBox="0 0 260 325" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[s.art]}</svg>
-      <img src="assets/img/sports/${s.file}" alt="" loading="lazy" onerror="this.remove()"><figcaption><b>${s.name}</b><span>${s.note}</span></figcaption></figure>`;
-    const set = SPORTS.map(card).join("");
-    track.innerHTML = set + set.replace(/<figure class="sport"/g, '<figure class="sport" aria-hidden="true"');
-  }
-
-  /* ---------- scene 1 chart: make probability vs distance ---------- */
-  const pc = document.querySelector("[data-prob-chart]");
-  if (pc) {
-    const X0 = 40, X1 = 285, Y0 = 195, Y1 = 22, xs = (d) => X0 + (d / 30) * (X1 - X0), ys = (p) => Y0 - (p / 0.7) * (Y0 - Y1);
-    const prob = (d) => 0.66 * Math.exp(-0.028 * d) - 0.02; // illustrative curve
-    let path = "", area = "";
-    for (let d = 0; d <= 30; d += 1) path += (d ? " L" : "M") + xs(d).toFixed(1) + " " + ys(prob(d)).toFixed(1);
-    area = path + ` L${xs(30)} ${Y0} L${xs(0)} ${Y0} Z`;
-    const grid = [0, 0.2, 0.4, 0.6].map((p) => `<line class="gl" x1="${X0}" x2="${X1}" y1="${ys(p)}" y2="${ys(p)}"/><text x="${X0 - 6}" y="${ys(p) + 4}" text-anchor="end">${p * 100}%</text>`).join("");
-    const xt = [0, 10, 20, 30].map((d) => `<text x="${xs(d)}" y="${Y0 + 18}" text-anchor="middle">${d} FT</text>`).join("");
-    const d = 19, p = prob(d);
-    pc.innerHTML = `${grid}${xt}<path class="area" d="${area}"/><path class="curve" pathLength="1" d="${path}"/>
-      <line x1="${xs(d)}" x2="${xs(d)}" y1="${ys(p)}" y2="${Y0}" stroke="var(--bad)" stroke-dasharray="3 4"/>
-      <circle class="hl" cx="${xs(d)}" cy="${ys(p)}" r="6"/><text class="callout" x="${xs(d) + 10}" y="${ys(p) - 10}">${Math.round(p * 100)}% · THIS SHOT</text>`;
-  }
-
-  /* ---------- scene 3: shot dots ---------- */
-  const sh = document.querySelector("[data-shots]");
-  if (sh) {
-    const pts = [[150,30,1],[140,40,1],[162,36,0],[128,58,0],[152,64,1],[176,70,0],[120,84,0],[146,92,0],[190,94,0],[96,100,0],[210,60,0],[86,46,0],[150,140,0],[118,150,0],[188,150,1],[230,130,0],[70,140,0]];
-    sh.innerHTML = pts.map(([x, y, g], i) => `<circle cx="${x}" cy="${y}" r="${g ? 7 : 5}" fill="${g ? "var(--bad)" : "var(--blue)"}" opacity="${g ? 1 : .55}" style="animation:pop .4s ${(0.3 + i * 0.05).toFixed(2)}s both;transform-box:fill-box;transform-origin:center"/>`).join("") +
-      `<g transform="translate(14 205)"><circle r="5" fill="var(--bad)"/><text x="10" y="4">GOAL</text><circle cx="62" r="5" fill="var(--blue)" opacity=".55"/><text x="72" y="4">NO GOAL</text></g>`;
-  }
-
-  /* ---------- reveal scenes on scroll ---------- */
+/* Home page (also loaded by About and Consulting for the member list):
+   opening chart, key figures, research tiles, the scroll story, members. */
+{
+  const C = window.YUSAG_CONTENT || {}, esc = window.YUSAGSite.esc, P = window.YUSAGPosts;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scenes = document.querySelectorAll(".scene");
-  function countUp(el) {
-    const end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
-    (function tick(t) { const k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(tick); })(t0);
-  }
-  if (reduce || !("IntersectionObserver" in window)) {
-    document.documentElement.classList.add("no-anim");
-    scenes.forEach((s) => s.classList.add("in"));
-  } else {
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      setTimeout(() => en.target.querySelectorAll("[data-count]").forEach(countUp), 1000);
-      io.unobserve(en.target);
-    }), { threshold: 0.3 });
-    scenes.forEach((s) => io.observe(s));
-  }
-})();
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-/* ---------- stats band, team and latest research (content from content.js) ---------- */
-(function () {
-  const C = window.YUSAG_CONTENT || {}, esc = window.YUSAGSite.esc;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- opening band: the logo drawn as a full-size win-probability chart ---------- */
+  const fig = document.querySelector("[data-hero-fig]");
+  const svg = fig && fig.querySelector("svg");
+  let drawnOnce = false;
+  const PTS = [[0.00, 0.94], [0.14, 0.91], [0.28, 0.87], [0.42, 0.80], [0.54, 0.66], [0.66, 0.48], [0.80, 0.27], [0.93, 0.10]];
+  const DOTS = [1, 2, 3, 6];
+  function drawHero() {
+    if (!svg) return;
+    const r = svg.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+    if (!W || !H) return;
+    const wide = W > 820;
+    const x0 = wide ? W * 0.06 : 16, x1 = wide ? W * 0.94 : W - 24, y0 = H * 0.04, y1 = H * 0.9;
+    const X = (f) => x0 + f * (x1 - x0), Y = (f) => y0 + f * (y1 - y0);
+    const pts = PTS.map(([a, b]) => [X(a), Y(b)]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [px, py] = pts[i - 1], [cx, cy] = pts[i], mx = (px + cx) / 2; d += ` C${mx} ${py} ${mx} ${cy} ${cx} ${cy}`; }
+    const yh = wide ? H * 0.66 : Math.min(H * 0.8, 230), yw = yh * 337 / 385, yx = X(wide ? 0.69 : 0.56) - yw / 2, yy = y1 - yh + 4;
+    const grid = [0.25, 0.5, 0.75].map((f) => `<line x1="${x0}" x2="${x1}" y1="${Y(1 - f)}" y2="${Y(1 - f)}" class="hg"/>`).join("");
+    const qs = wide ? ["1st quarter", "2nd quarter", "3rd quarter", "4th quarter"].map((q, i) => `<text x="${X((i + 0.5) / 4)}" y="${y1 + 28}" text-anchor="middle" class="ht">${q}</text>`).join("") : "";
+    const end = pts[pts.length - 1];
+    const callout = wide ? `<g class="hc"><line x1="${end[0]}" y1="${end[1] + 24}" x2="${end[0]}" y2="${end[1] + 58}"/><text x="${x1}" y="${end[1] + 82}" text-anchor="end">Win probability</text><text x="${x1}" y="${end[1] + 112}" text-anchor="end" class="big">97.3%</text></g>` : "";
+    const first = !drawnOnce && !reduce;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `${grid}<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" class="hb"/>${qs}
+      <path d="${d}" class="hl${first ? " anim" : ""}" pathLength="1"/>
+      ${DOTS.map((i, k) => `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${wide ? 8 : 6}" class="hd" style="animation-delay:${first ? 0.3 + k * 0.28 : 0}s"/>`).join("")}
+      <image href="assets/img/y-mask.png" x="${yx}" y="${yy}" width="${yw}" height="${yh}" class="hy"/>
+      <circle cx="${end[0]}" cy="${end[1]}" r="${wide ? 22 : 16}" class="hr"/><circle cx="${end[0]}" cy="${end[1]}" r="${wide ? 11 : 8}" class="hk"/>${callout}`;
+    drawnOnce = true;
+  }
+  if (svg) { const heroRO = new ResizeObserver(drawHero); heroRO.observe(svg); }
 
+  /* ---------- key figures ---------- */
   const sb = document.querySelector("[data-stats]");
   if (sb && C.stats) {
-    sb.innerHTML = C.stats.map((s) => `<div class="sb-item" role="listitem"><span class="v" data-n="${+s.value}">${+s.value}</span><span class="k">${esc(s.label)}</span></div>`).join("");
+    sb.innerHTML = C.stats.map((s) => `<div class="fg"><b data-n="${+s.value}">${+s.value}</b><span>${esc(s.label)}</span></div>`).join("");
     if (!reduce) sb.querySelectorAll("[data-n]").forEach((el) => {
-      const end = +el.dataset.n, t0 = performance.now();
-      (function tick(t) { const k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(tick); })(t0);
+      const endN = +el.dataset.n, t0 = performance.now();
+      const tick = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(endN * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
     });
   }
 
+  /* ---------- research tiles ---------- */
+  const ICON = {
+    basketball: '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7v34M12 12c6 6 6 18 0 24M36 12c-6 6-6 18 0 24"/>',
+    football: '<ellipse cx="24" cy="24" rx="19" ry="11" transform="rotate(-35 24 24)"/><path d="M18 30l12-12M20 23l3 3M23 20l3 3M26 17l3 3"/>',
+    baseball: '<circle cx="24" cy="24" r="17"/><path d="M13 12c5 6 5 18 0 24M35 12c-5 6-5 18 0 24"/><path d="M12 17l3 1M11 23h3M12 29l3-1M36 17l-3 1M37 23h-3M36 29l-3-1"/>',
+    chart: '<path d="M8 40V8M8 40h32"/><path d="M13 32l8-9 6 5 11-13"/><circle cx="38" cy="15" r="2.5"/>'
+  };
+  const iconFor = (sport) => ICON[String(sport || "").toLowerCase()] || ICON.chart;
+  const tiles = document.querySelector("[data-tiles]");
+  function renderTiles(posts) {
+    if (!tiles) return;
+    const list = (posts || []).slice(0, 4);
+    const html = list.map((p) => `<a class="tile" href="${esc(p.url)}"><svg viewBox="0 0 48 48" aria-hidden="true">${iconFor(p.sport)}</svg>
+        <span class="t-sport">${esc(p.sport || "Research")}</span><b>${esc(p.title)}</b><span class="t-meta">${esc(p.author || "YUSAG")} · ${esc(P.fmtDate(p.date))}</span></a>`).join("");
+    const pending = posts === null ? "Published research appears here on the live site." : "More research is on the way from our analysts.";
+    tiles.innerHTML = html + (list.length < 4 ? `<a class="tile soon" href="research.html"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON.chart}</svg><span class="t-sport">In progress</span><b>${pending}</b><span class="t-meta">See the research page</span></a>` : "");
+  }
+  if (tiles && P) P.loadPosts().then(renderTiles);
+
+  /* ---------- members ---------- */
   const tm = document.querySelector("[data-team]");
-  if (tm && C.team) {
-    const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-    tm.innerHTML = C.team.map((p, i) => `<article class="person${i === 0 ? " lead" : ""}">
-      <div class="avatar"><span>${esc(initials(p.name))}</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 L25 28 L45 30 L70 16 L100 8"/></svg>${p.photo ? `<img src="${esc(p.photo)}" alt="" onerror="this.remove()">` : ""}</div>
-      <div><div class="role">${esc(p.role)}</div><h3>${esc(p.name)}</h3></div></article>`).join("");
-  }
+  if (tm && C.team) tm.innerHTML = C.team.map((p) => `<div class="mh-row"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></div>`).join("");
 
-  const latest = document.querySelector("[data-latest]");
-  if (latest && window.YUSAGPosts) {
-    window.YUSAGPosts.loadPosts().then((posts) => {
-      if (!posts || !posts.length) return;
-      latest.innerHTML = posts.slice(0, 3).map(window.YUSAGPosts.card).join("");
-      document.querySelector("[data-latest-wrap]").hidden = false;
-    });
+  /* ---------- portal preview chart (sample numbers, consulting page) ---------- */
+  const pm = document.querySelector("[data-pm-chart]");
+  if (pm) {
+    const games = [[58, 1], [64, 1], [49, 0], [71, 1], [55, 0], [62, 1], [66, 1], [59, 0]], max = 80;
+    pm.innerHTML = games.map(([v, w]) => `<span class="${w ? "w" : "l"}" style="height:${(v / max) * 100}%" title="${v} points"></span>`).join("");
   }
-})();
+}

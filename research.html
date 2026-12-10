@@ -1,93 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research · YUSAG</title>
-<meta name="description" content="Research from the Yale Undergraduate Sports Analytics Group, plus open questions members can take on.">
+<meta name="claude:search" content="Research page for a university sports analytics group, styled like a data lab: a live shot-density heat map figure, a readout of articles, sports and contributors, the latest article, a sortable and filterable index of all published research with a breakdown chart by sport, the group's research pipeline and the standard each piece meets. Similar to an analytics journal or data team's publications page.">
+<meta name="description" content="Original sports analytics research from Yale undergraduates.">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-page="research">
+<body data-page="research" class="lab">
 <header data-site-header></header>
 
-<main class="wrap">
-  <div class="page-head">
-    <div>
-      <div class="eyebrow rise">Research</div>
-      <h1 class="rise">Questions worth <em>modeling.</em></h1>
-      <p class="lede rise">YUSAG members research the questions they care about, on their own or as part of a team. Read what we've published, or pick an open question and start your own.</p>
+<main>
+  <!-- Header: title + a live figure -->
+  <section class="lab-head">
+    <div class="wrap lab-grid">
+      <div class="stack">
+        <p class="kicker">YUSAG Research</p>
+        <h1>Research</h1>
+        <p class="lede">Original sports analytics from our members. Every piece states its question, names its data and is reviewed by a second analyst before it's published.</p>
+        <div class="readout" data-readout>
+          <div><b data-r="articles">–</b><span>Articles</span></div>
+          <div><b data-r="sports">–</b><span>Sports</span></div>
+          <div><b data-r="authors">–</b><span>Contributors</span></div>
+          <div><b data-r="latest">–</b><span>Latest</span></div>
+        </div>
+      </div>
+      <figure class="lab-fig">
+        <div class="lf-top"><span class="fig-no">Fig. 1</span><span>Shot density by location</span><span class="lf-note">Example data</span></div>
+        <svg data-heat viewBox="0 0 500 430" role="img" aria-label="Heat map of shot locations on a half court: densest at the rim and in the corners, lighter in the mid-range"></svg>
+        <figcaption><span class="scale"><i></i>Fewer shots</span><span class="scale hi"><i></i>More shots</span><span class="lf-n" data-n>n = 1,240 shots</span></figcaption>
+      </figure>
     </div>
-    <span data-mark=""></span>
+  </section>
+
+  <!-- Filters: sport chips with counts + search -->
+  <div class="filterbar">
+    <div class="wrap">
+      <nav class="sport-tabs" data-sport-tabs aria-label="Filter by sport"></nav>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="research-search" type="search" placeholder="Search titles, authors, tags" aria-label="Search research"></label>
+    </div>
   </div>
 
-  <!-- Published research: built automatically from the Markdown files in _posts/ -->
-  <section style="padding-top:48px" id="published">
-    <div class="sec-head"><div><div class="eyebrow">Published</div><h2>Our <em>research</em></h2></div></div>
-    <div class="filters" data-post-filters hidden>
-      <div class="chips" data-post-chips aria-label="Filter research by sport"></div>
-      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="post-search" type="search" placeholder="Search research" aria-label="Search research"></label>
-    </div>
-    <div class="posts" data-posts></div>
-    <div class="note-box" data-posts-empty hidden>
-      <p><strong>Our first projects are underway.</strong> Published research will appear here as members finish their work. Want to be one of the first? Pick an open question below.</p>
-      <a class="btn ghost" href="#questions">See open questions <span class="arr">→</span></a>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="sec-head"><div><div class="eyebrow">How research works</div><h2>Go solo or <em>join a group</em></h2></div></div>
-    <div class="grid2">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></div>
-        <span class="label">Independent</span><h3>Go solo</h3>
-        <p>Own a question from start to finish. You set the pace, and a board member checks in every few weeks to help with data sources, methods and the write-up.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5 1.5 0 2.9.4 4 1.2 1.1-.8 2.5-1.2 4-1.2 3.3 0 6 2.2 6 5.5"/></svg></div>
-        <span class="label">Team</span><h3>Join a group</h3>
-        <p>Work with 3 to 5 members on a bigger question. Groups split up data collection, modeling and writing, so it's the fastest way to learn if you're new to analytics.</p>
-      </div>
-    </div>
-    <div style="height:40px"></div>
-    <div class="steps">
-      <div class="step"><span class="n">STEP 1</span><h3>Pick a question</h3><p>Choose one from the list below or pitch your own at a meeting.</p></div>
-      <div class="step"><span class="n">STEP 2</span><h3>Find the data</h3><p>Box scores, play-by-play, or data we collect ourselves at games.</p></div>
-      <div class="step"><span class="n">STEP 3</span><h3>Build &amp; test</h3><p>Analyze it in R or Python, with feedback from other members.</p></div>
-      <div class="step"><span class="n">STEP 4</span><h3>Publish it here</h3><p>Present to the club, then post your write-up on this page.</p></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="split" style="align-items:center">
-      <div class="wp-card" data-wp></div>
-      <div class="stack">
-        <span class="chip">Spotlight idea · Football</span>
-        <h2>Which plays decide <em>The Game?</em></h2>
-        <p class="lede">Build a win-probability model for Yale–Harvard and find the snaps that swung each matchup. A good group project: one person on data, one on the model, one on the story.</p>
-        <a class="btn solid" href="contact.html" style="width:max-content">Claim this idea <span class="arr">→</span></a>
+  <section class="band" id="published">
+    <div class="wrap">
+      <div data-feature></div>
+      <div class="lab-index">
+        <div>
+          <div class="ix-head"><h2>Index</h2><span class="label" data-post-count></span></div>
+          <div class="table-wrap"><table class="ix-table" data-index>
+            <thead><tr>
+              <th scope="col"><button type="button" data-sort="date" aria-label="Sort by date">Date</button></th>
+              <th scope="col"><button type="button" data-sort="title" aria-label="Sort by title">Title</button></th>
+              <th scope="col"><button type="button" data-sort="sport" aria-label="Sort by sport">Sport</button></th>
+              <th scope="col"><button type="button" data-sort="author" aria-label="Sort by author">Author</button></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+        <aside class="breakdown">
+          <h3>By sport</h3>
+          <div class="bd" data-breakdown></div>
+          <h3>Toolkit</h3>
+          <p class="tools"><span>R</span><span>Python</span><span>SQL</span><span>Hudl exports</span><span>Film tagging</span></p>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0" id="questions">
-    <div class="sec-head"><div><div class="eyebrow">Open questions</div><h2>Ideas <em>up for grabs</em></h2></div></div>
-    <div class="filters">
-      <div class="chips" data-idea-chips aria-label="Filter questions by sport"></div>
-      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="idea-search" type="search" placeholder="Search questions" aria-label="Search open questions"></label>
-    </div>
-    <div class="ideas" data-ideas></div>
-    <div class="note-box">
-      <p><strong>Have your own question?</strong> Any sport, any league. Send us a few sentences on what you want to find out and we'll help you scope it.</p>
-      <a class="btn ghost" href="contact.html">Pitch an idea <span class="arr">→</span></a>
-    </div>
-    <div class="note-box" data-members hidden>
-      <p><strong>YUSAG members:</strong> finished a project? Write it up as a post. It appears on this page once a second member approves it.</p>
-      <a class="btn solid" data-new-post target="_blank" rel="noopener">Write a new post <span class="arr">↗</span></a>
+  <section class="band pipeline-band" id="contribute">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Method</p><h2>From question to published</h2><p class="muted">Every project follows the same path, and nothing is published until a second member has checked the work.</p></div></div>
+      <ol class="pipeline">
+        <li><b>Question</b><span>A specific, answerable question about a team, a league or a decision.</span></li>
+        <li><b>Data</b><span>Box scores, play-by-play or data we log from film, with the source recorded.</span></li>
+        <li><b>Model</b><span>Built in R or Python, with code another member can rerun.</span></li>
+        <li><b>Review</b><span>A second analyst checks the data, the method and the conclusion.</span></li>
+        <li><b>Publish</b><span>The write-up goes live here, credited to its authors.</span></li>
+      </ol>
+      <div class="standard">
+        <h3>Our standard</h3>
+        <ul>
+          <li>Data sources named in every piece</li>
+          <li>Code that another member can rerun</li>
+          <li>Reviewed by a second analyst</li>
+          <li>No partner team data without permission</li>
+        </ul>
+      </div>
+      <div class="btns" style="margin-top:32px" data-members hidden>
+        <a class="btn solid" data-new-post target="_blank" rel="noopener">Write a new post <span class="arr">↗</span></a>
+        <a class="btn ghost" data-how-to target="_blank" rel="noopener">Posting guide</a>
+      </div>
     </div>
   </section>
 </main>
@@ -96,7 +103,6 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/auth.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/content.js"></script>
 <script src="assets/js/posts.js"></script>
 <script src="assets/js/research.js"></script>
 </body>
